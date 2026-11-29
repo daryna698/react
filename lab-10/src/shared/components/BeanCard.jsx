@@ -1,8 +1,8 @@
 import { useId } from 'react'
-import { paths } from '../../utils/paths.js'
-import AddToCartButton from '../../features/cart/components/AddToCartButton.jsx'
-import FavoriteButton from '../../features/favorites/components/FavoriteButton.jsx'
-import Link from '../../components/Link.jsx'
+import { paths } from '../utils/paths.js'
+import AddToCartButton from '../features/cart/components/AddToCartButton.jsx'
+import FavoriteButton from './FavoriteButton.jsx'
+import Link from './Link.jsx'
 
 export default function BeanCard({ bean, compact = false }) {
   const titleId = useId()

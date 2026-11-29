@@ -1,6 +1,6 @@
-import { withAnalytics } from '../../../lib/withAnalytics.jsx'
+import { withAnalytics } from '../../../shared/lib/withAnalytics.jsx'
 import { formatTime } from '../utils/formatTime.js'
-import Button from '../../../components/Button.jsx'
+import Button from '../../../shared/components/Button.jsx'
 
 const TimerButton = withAnalytics(Button, 'timer_control')
 
