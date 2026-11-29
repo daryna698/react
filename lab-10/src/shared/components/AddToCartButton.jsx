@@ -1,6 +1,6 @@
-import { withAnalytics } from '../../../lib/withAnalytics.jsx'
-import { useCart } from '../hooks/useCart.js'
-import Button from '../../../components/Button.jsx'
+import { withAnalytics } from '../lib/withAnalytics.jsx'
+import { useCart } from '@coffee/cart'
+import Button from './Button.jsx'
 
 const TrackedButton = withAnalytics(Button, 'add_to_cart')
 

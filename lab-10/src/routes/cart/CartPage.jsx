@@ -1,6 +1,6 @@
-import CartLine from './components/CartLine.jsx'
+import { useCart } from '@coffee/cart'
+import { CartLine } from '@coffee/cart'
 import Link from '../../shared/components/Link.jsx'
-import { useCart } from '../../shared/features/cart/hooks/useCart.js'
 import { paths } from '../../shared/utils/paths.js'
 
 export default function CartPage() {

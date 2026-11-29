@@ -11,13 +11,13 @@
 `AddToCartButton`, `CartLine`, сторінка кошика й шапка з лічильником.
 «Тек» — скільки їх, «Теки» — їхні шляхи через кому.
 
-| Структура                  | Тек | Теки                                               |
-| -------------------------- | --- | -------------------------------------------------- |
-| За типом файлів (§4.3)     | 4   | src/store, src/hooks, src/components, src/pages    |
-| За маршрутами (§4.4)       | 3   | src/shared, src/routes/cart, src/app               |
-| За функціональністю (§4.5) | 1   | src/features/cart                                  |
-| FSD (§4.6)                 | 3   | src/shared/features/cart, src/routes/cart, src/app |
-| Пакет (§4.9)               |     |                                                    |
+| Структура                  | Тек | Теки                                                                                   |
+| -------------------------- | --- | -------------------------------------------------------------------------------------- |
+| За типом файлів (§4.3)     | 4   | src/store, src/hooks, src/components, src/pages                                        |
+| За маршрутами (§4.4)       | 3   | src/shared, src/routes/cart, src/app                                                   |
+| За функціональністю (§4.5) | 1   | src/features/cart                                                                      |
+| FSD (§4.6)                 | 3   | src/shared/features/cart, src/routes/cart, src/app                                     |
+| Пакет (§4.9)               | 5   | packages/cart/state, packages/cart/ui, src/shared/components, src/routes/cart, src/app |
 
 ## Вибір структури
 
