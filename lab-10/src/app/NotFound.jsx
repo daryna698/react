@@ -1,5 +1,5 @@
 import { paths } from '../utils/paths.js'
-import Link from '../routes/shared/Link.jsx'
+import Link from '../components/Link.jsx'
 
 export default function NotFound() {
   return (

@@ -1,4 +1,4 @@
-import { useShowMore } from '../hooks/useShowMore.js'
+import { useShowMore } from '../../hooks/useShowMore.js'
 import BeanCard from './BeanCard.jsx'
 
 export default function RelatedProducts({ products }) {

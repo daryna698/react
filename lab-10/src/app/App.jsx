@@ -1,9 +1,9 @@
-import AppHeader from '../components/AppHeader.jsx'
-import NotFound from '../components/NotFound.jsx'
+import AppHeader from './AppHeader.jsx'
+import NotFound from './NotFound.jsx'
 import { useRoute } from './useRoute.js'
-import BeanPage from '../pages/BeanPage.jsx'
-import CartPage from '../routes/cart/CartPage.jsx'
-import CatalogPage from '../pages/CatalogPage.jsx'
+import BeanPage from './routes/BeanPage.jsx'
+import CartPage from './routes/CartPage.jsx'
+import CatalogPage from './routes/CatalogPage.jsx'
 
 function renderPage(route) {
   switch (route.name) {
