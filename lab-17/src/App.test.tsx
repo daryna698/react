@@ -61,6 +61,29 @@ describe('App', () => {
     expect(screen.getAllByRole('article')).toHaveLength(12)
   })
 
+  test('пошук за автором і вибір жанру працюють одночасно', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await screen.findAllByRole('article')
+
+    const searchInput = screen.getByRole('searchbox', {
+      name: /Пошук за назвою або автором/i,
+    })
+    const genreSelect = screen.getByLabelText('Жанр')
+
+    await user.type(searchInput, 'Саган')
+    await user.selectOptions(genreSelect, 'Наука')
+
+    expect(screen.getAllByRole('article')).toHaveLength(1)
+    expect(screen.getByRole('article', { name: 'Космос' })).toBeInTheDocument()
+
+    await user.selectOptions(genreSelect, 'Роман')
+
+    expect(screen.queryAllByRole('article')).toHaveLength(0)
+    expect(screen.getByText('Нічого не знайдено')).toBeInTheDocument()
+  })
+
   test('натискання «В обране» змінює лічильник у шапці та стан кнопки', async () => {
     const user = userEvent.setup()
     render(<App />)
@@ -92,6 +115,44 @@ describe('App', () => {
     ).toBeInTheDocument()
   })
 
+  test('додавання кількох книжок в обране коректно змінює лічильник у шапці', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const [firstCard, secondCard] = await screen.findAllByRole('article')
+    expect(screen.getByText('Обране: 0')).toBeInTheDocument()
+
+    await user.click(
+      within(firstCard).getByRole('button', {
+        name: /В обране/i,
+        pressed: false,
+      }),
+    )
+    expect(screen.getByText('Обране: 1')).toBeInTheDocument()
+
+    await user.click(
+      within(secondCard).getByRole('button', {
+        name: /В обране/i,
+        pressed: false,
+      }),
+    )
+    expect(screen.getByText('Обране: 2')).toBeInTheDocument()
+    expect(
+      within(firstCard).getByRole('button', {
+        name: /В обране/i,
+        pressed: true,
+      }),
+    ).toBeInTheDocument()
+
+    await user.click(
+      within(firstCard).getByRole('button', {
+        name: /В обране/i,
+        pressed: true,
+      }),
+    )
+    expect(screen.getByText('Обране: 1')).toBeInTheDocument()
+  })
+
   test('при помилці сервера показує повідомлення і повторно завантажує книжки по кнопці «Спробувати ще»', async () => {
     server.use(
       http.get('/api/books', () => new HttpResponse(null, { status: 500 }), {
@@ -111,7 +172,19 @@ describe('App', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
-  test('надсилання форми пропозиції книжки працює через API застосунку', async () => {
+  test('надсилання форми пропозиції відправляє дані на сервер і показує подяку', async () => {
+    let sentPayload: unknown = null
+    server.use(
+      http.post(
+        '/api/suggestions',
+        async ({ request }) => {
+          sentPayload = await request.json()
+          return HttpResponse.json({ ok: true }, { status: 201 })
+        },
+        { once: true },
+      ),
+    )
+
     const user = userEvent.setup()
     render(<App />)
 
@@ -125,6 +198,34 @@ describe('App', () => {
     expect(await screen.findByRole('status')).toHaveTextContent(
       'Дякуємо! Ми розглянемо вашу пропозицію.',
     )
+    expect(sentPayload).toEqual({
+      title: 'Гіперіон',
+      author: 'Ден Сіммонс',
+      email: 'user@example.com',
+    })
+  })
+
+  test('при помилці сервера під час надсилання форми показує повідомлення про помилку', async () => {
+    server.use(
+      http.post(
+        '/api/suggestions',
+        () => new HttpResponse(null, { status: 500 }),
+        { once: true },
+      ),
+    )
+
+    const user = userEvent.setup()
+    render(<App />)
+
+    await screen.findAllByRole('article')
+
+    await user.type(screen.getByLabelText('Назва'), 'Гіперіон')
+    await user.type(screen.getByLabelText('Автор'), 'Ден Сіммонс')
+    await user.type(screen.getByLabelText('Ваш email'), 'user@example.com')
+    await user.click(screen.getByRole('button', { name: 'Запропонувати' }))
+
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveTextContent('Не вдалося надіслати. Спробуйте ще раз.')
   })
 
   test('після завантаження книжок axe-core не знаходить порушень доступності', async () => {

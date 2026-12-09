@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'vitest'
 import { filterBooks } from './filterBooks'
+import type { Book } from './types'
 
-const BOOKS = [
+const BOOKS: Book[] = [
   {
     id: '1',
     title: 'Космос',
@@ -21,7 +22,7 @@ const BOOKS = [
     title: 'Дюна',
     author: 'Френк Герберт',
     year: 1965,
-    genre: 'fiction',
+    genre: 'fantasy',
   },
   {
     id: '4',
@@ -32,7 +33,7 @@ const BOOKS = [
   },
 ]
 
-const titlesOf = (books) => books.map((book) => book.title)
+const titlesOf = (books: readonly Book[]) => books.map((book) => book.title)
 
 describe('filterBooks', () => {
   test('знаходить книжку за частиною назви', () => {
@@ -60,7 +61,7 @@ describe('filterBooks', () => {
 
   test('пошук і жанр разом залишають лише книжки, які відповідають обом умовам', () => {
     const matchingBoth = filterBooks(BOOKS, 'Ко', 'science')
-    const wrongGenre = filterBooks(BOOKS, 'Ко', 'fiction')
+    const wrongGenre = filterBooks(BOOKS, 'Ко', 'fantasy')
 
     expect(titlesOf(matchingBoth)).toEqual(['Космос', 'Коротка історія часу'])
     expect(titlesOf(wrongGenre)).toEqual([])

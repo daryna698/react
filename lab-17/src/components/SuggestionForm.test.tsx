@@ -2,12 +2,15 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import axe from 'axe-core'
 import { describe, expect, test, vi } from 'vitest'
+import type { Suggestion } from '../types'
 import { SuggestionForm } from './SuggestionForm'
 
 describe('SuggestionForm', () => {
   test('після надсилання порожньої форми кожне поле невалідне і має текст помилки в описі', async () => {
     const user = userEvent.setup()
-    const onSubmit = vi.fn().mockResolvedValue(undefined)
+    const onSubmit = vi
+      .fn<(suggestion: Suggestion) => Promise<void>>()
+      .mockResolvedValue(undefined)
 
     render(<SuggestionForm onSubmit={onSubmit} />)
 
@@ -31,7 +34,9 @@ describe('SuggestionForm', () => {
 
   test('форму без автора або з некоректним email не надіслано', async () => {
     const user = userEvent.setup()
-    const onSubmit = vi.fn().mockResolvedValue(undefined)
+    const onSubmit = vi
+      .fn<(suggestion: Suggestion) => Promise<void>>()
+      .mockResolvedValue(undefined)
 
     render(<SuggestionForm onSubmit={onSubmit} />)
 
@@ -49,7 +54,9 @@ describe('SuggestionForm', () => {
 
   test('заповнена форма викликає onSubmit зі значеннями полів і показує подяку', async () => {
     const user = userEvent.setup()
-    const onSubmit = vi.fn().mockResolvedValue(undefined)
+    const onSubmit = vi
+      .fn<(suggestion: Suggestion) => Promise<void>>()
+      .mockResolvedValue(undefined)
 
     render(<SuggestionForm onSubmit={onSubmit} />)
 
@@ -72,9 +79,10 @@ describe('SuggestionForm', () => {
 
   test('коли на формі показано помилки, axe-core не знаходить порушень доступності', async () => {
     const user = userEvent.setup()
-    const { container } = render(
-      <SuggestionForm onSubmit={vi.fn().mockResolvedValue(undefined)} />,
-    )
+    const onSubmit = vi
+      .fn<(suggestion: Suggestion) => Promise<void>>()
+      .mockResolvedValue(undefined)
+    const { container } = render(<SuggestionForm onSubmit={onSubmit} />)
 
     await user.click(screen.getByRole('button', { name: 'Запропонувати' }))
     expect(screen.getByLabelText('Назва')).toBeInvalid()
