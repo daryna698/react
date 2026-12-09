@@ -7,6 +7,19 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 import tseslint from 'typescript-eslint'
 
 export default defineConfig([
+  globalIgnores(['**/dist', 'checks']),
+  {
+    files: ['**/*.{js,jsx}'],
+    extends: [
+      js.configs.recommended,
+      reactHooks.configs.flat.recommended,
+      reactRefresh.configs.vite,
+    ],
+    languageOptions: {
+      globals: globals.browser,
+      parserOptions: { ecmaFeatures: { jsx: true } },
+    },
+  },
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -32,19 +45,6 @@ export default defineConfig([
         'error',
         { 'ts-expect-error': true },
       ],
-    },
-  },
-  globalIgnores(['**/dist', 'checks']),
-  {
-    files: ['**/*.{js,jsx}'],
-    extends: [
-      js.configs.recommended,
-      reactHooks.configs.flat.recommended,
-      reactRefresh.configs.vite,
-    ],
-    languageOptions: {
-      globals: globals.browser,
-      parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
   eslintConfigPrettier,
