@@ -9,7 +9,11 @@ import './index.css'
 async function start() {
   const { startServer } = await import('../server/browser')
   await startServer()
-  createRoot(document.getElementById('root')).render(
+  const rootElement = document.getElementById('root')
+  if (!rootElement) {
+    throw new Error('Не знайдено кореневий елемент #root')
+  }
+  createRoot(rootElement).render(
     <StrictMode>
       <App />
     </StrictMode>,
